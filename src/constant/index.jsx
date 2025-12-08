@@ -1,0 +1,1 @@
+export const initialUrl = "https://pokeapi.co/api/v2/pokemon";

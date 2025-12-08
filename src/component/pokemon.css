@@ -7,7 +7,7 @@ body {
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: minmax(250px, auto);
   gap: 20px;
-  margin-top: 20px ;
+  margin-top: 20px;
 }
 .container div {
   background: linear-gradient(135deg, #6ee7b7, #3b82f6);
@@ -20,6 +20,33 @@ body {
 
 .container div:hover {
   transform: translateY(-4px);
+  cursor: pointer;
+  img {
+    transform: scale(1.3) translateX(70px) translateY(20px);
+    transition: transform 0.7s ease;
+    cursor: pointer;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+  }
+  .mini-detail-container {
+    display: flex;
+    background-color: #6ee7b7;
+    background: linear-gradient(135deg, #f09c15, #3b82f6);
+    gap: 10px;
+    max-width: fit-content;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+  }
+}
+
+.mini-detail-container {
+  display: none;
+}
+
+.mini-detail {
+  background-color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: 600;
 }
 
 @media (max-width: 800px) {
@@ -30,16 +57,48 @@ body {
     gap: 20px;
   }
 }
-
-.container img {
-  transition: transform 0.7s ease ;
+.modal {
+  display: block; 
+  position: fixed; 
+  animation: fadein 0.3s ease-in forwards;
+  z-index: 2; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto; 
+  background-color: rgb(172, 232, 245); 
+  background-color: rgba(0, 183, 255, 0.4); 
 }
 
-.container img:hover {
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; 
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; 
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* .container img {
+  transform: translateX(70px);
+  transition: transform 0.7s ease ;
+} */
+
+/* .container img:hover {
   transform: scale(1.9);
   cursor: pointer;
   filter:  drop-shadow(0 10px 12px rgba(0,0,0,0.35));
-}
+} */
 
 .next-btn {
   padding: 12px 30px;
@@ -48,7 +107,7 @@ body {
   color: white;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   margin-top: 20px;
@@ -56,13 +115,12 @@ body {
 
 .next-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .next-btn:active {
   transform: scale(0.95);
 }
-
 
 @media (max-width: 500px) {
   .container {
